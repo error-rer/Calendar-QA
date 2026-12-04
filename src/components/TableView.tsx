@@ -664,10 +664,10 @@ export function TableView({ vm }: { vm: VM }) {
             })}
           </div>
 
-          {/* Confirmation Status Filter Multi-Select */}
+          {/* Reservation Status Filter Multi-Select */}
           <FilterDropdown
-            label="Confirm"
-            allLabel="All Confirm"
+            label="Reservation Status"
+            allLabel="Reservation Status"
             options={['Confirm', 'Tentative']}
             selected={selectedConfirmation}
             onChange={(next) => { setSelectedConfirmation(next); setPage(1); }}
