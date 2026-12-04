@@ -480,7 +480,11 @@ export function AvailabilityDatePicker({
             tooltip = 'Weekend (business days only)';
           } else if (holiday && holStyle && (!inSelected || !isOpenDay(day))) {
             const open = isOpenDay(day);
-            cellStyle = `background:${holStyle.bg};color:${holStyle.textColor};border:1px solid ${holStyle.borderColor};font-weight:600;border-radius:6px;cursor:${open ? 'pointer' : 'default'};opacity:0.9;`;
+            if (holiday.holidayType === 'NO_CUSTOMER_AUDITS' && !open) {
+              cellStyle = 'background:#f4f6f1;color:#a6aca2;border:1px solid #e8ebe4;font-weight:600;border-radius:6px;cursor:not-allowed;';
+            } else {
+              cellStyle = `background:${holStyle.bg};color:${holStyle.textColor};border:1px solid ${holStyle.borderColor};font-weight:600;border-radius:6px;cursor:${open ? 'pointer' : 'default'};opacity:0.9;`;
+            }
             tooltip = `${holiday.name}${holiday.subtitle ? ` (${holiday.subtitle})` : ''}: ${fmtDisplay(day)}${isOfficialHoliday(holiday) ? ' (Holiday)' : ''}`;
           } else if (inSelected) {
             const borderRadius = isStart && isEnd ? '7px' : isStart ? '7px 0 0 7px' : isEnd ? '0 7px 7px 0' : '0';
