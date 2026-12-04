@@ -124,14 +124,14 @@ A card's background color shows its status. The app works the status out for you
 
 | No. | Color | Status | Meaning | What to do |
 |---|---|---|---|---|
-| 1 | 🔴 Red | Incomplete Data | A required field or the date range is missing | Find it under **Incomplete Appointments** in the Schedule sidebar; each entry shows "Missing: …". Click it to open the form. |
+| 1 | 🔴 Red | Incomplete Data | A required field or the date range is missing | Click the **Incomplete Appointments** button in the Schedule sidebar to open the pop-up list; each entry shows "Missing: …". Click it to open the form. |
 | 2 | 🔵 Blue | Updated Data | Complete, no result yet, and edited in the last **3 days** | Check that the change is correct |
 | 3 | 🟣 Purple | New Data | Complete, and created in the last 7 days | Nothing; it is a new booking |
 | 4 | 🟡 Amber | Pending Result | Results have not been recorded yet. From the audit date on, the card stays amber until results are saved. An upcoming appointment is amber too once it is no longer new or recently edited. | Record the results after the audit |
 | 5 | 🟢 Green | Complete Data | Results have been recorded. A card turns green only after **Save Results**. | Nothing |
 | 6 | | **Status Color** legend | The same five colors, in the Schedule sidebar | |
 
-The app checks completeness first (red), then recorded results (green), then pending results on or after the audit date (amber), then edits within **3 days** (blue), then creation within **7 days** (purple), and otherwise amber. The **Pending Result** list in the sidebar shows only appointments whose audit date has arrived.
+The app checks completeness first (red), then recorded results (green), then pending results on or after the audit date (amber), then edits within **3 days** (blue), then creation within **7 days** (purple), and otherwise amber. Clicking **Pending Result** in the Schedule sidebar opens a pop-up dialog listing appointments whose audit date has arrived without saved results.
 
 ![Schedule year view showing all 12 months with appointment and holiday markers.](../images/schedule-year.png "Schedule, year view (demonstration data)")
 
@@ -149,7 +149,7 @@ Day cells show whether a date accepts audits. Always read the label on the cell.
 | 4 | Blue | `Shutdown Plant` | Allowed only at sites the rule does not lock | Allowed only at sites the rule does not lock |
 
 - Weekends and public holidays inside a date range are skipped and the other days are booked. If every day in the range is skipped, the app refuses to save. Weekend and holiday cells cannot be clicked, unless an appointment is already on them.
-- When a range includes a `No Customer Audits` day, the form switches to **Internal Audit**. Sites locked by `Shutdown Plant` are removed from **Site** for both CA and IA.
+- When a range includes a `No Customer Audits` day, the form switches to **Internal Audit**. In **Date Selection**, `No Customer Audits` days appear gray/disabled for Customer Audits, and `Shutdown Plant` days keep normal availability/booked-site colors (sites locked by `Shutdown Plant` are removed from **Site** for both CA and IA, while duplicate Customer Audit site bookings show in red with a red dot).
 - These rules apply only to days an appointment does not already hold. If a day becomes a holiday or a restricted day after an appointment was booked on it, the appointment can still be opened, edited and moved away. It cannot be moved onto another restricted day.
 - Holiday rules never move or delete existing appointments.
 
@@ -187,7 +187,7 @@ Day cells show whether a date accepts audits. Always read the label on the cell.
 
    ![The New appointment button marked.](../images/steps/en/ca-3-new.webp)
 
-4. Fill the eight CA fields and set **From** and **To**, or pick the days in **Date Selection**. The end date cannot be before the start date. How each kind of field works is explained under **Filling the fields** below.
+4. Fill the eight CA fields, optionally tick **Confirm** (unchecked shows red card text as tentative; checked shows black card text, while Internal Audits always show black text), and set **From** and **To**, or pick the days in **Date Selection**. The end date cannot be before the start date. How each kind of field works is explained under **Filling the fields** below.
 
    ![The New appointment form with the eight Customer Audit fields and the dates marked.](../images/steps/en/ca-4-fields.webp)
 
