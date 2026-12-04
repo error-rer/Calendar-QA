@@ -3067,11 +3067,6 @@ export function AppointmentFormFields({
                 disabledSites={shutdownSites}
                 hasError={errIntSite}
               />
-              {shutdownSites.length > 0 && (
-                <div style={{ fontSize: '11px', color: '#dc2626', marginTop: '4px', fontWeight: 600 }}>
-                  🔒 Site {shutdownSites.join(', ')} is locked due to Shutdown Plant on this date.
-                </div>
-              )}
             </fieldset>
 
             {/* Row 2: AUDIT CATEGORY | AREA */}
