@@ -259,7 +259,26 @@ function EngineersTable({
     }
   };
 
+  const linkedUserIds = new Set(
+    (vm.engineers || [])
+      .map((host) => findUserForHost(host, users)?.id)
+      .filter((id): id is string => Boolean(id))
+  );
+  const unlinkedUsers = users
+    .filter((u) => !linkedUserIds.has(u.id))
+    .slice()
+    .sort((a, b) => (a.name || a.username).localeCompare(b.name || b.username, undefined, { sensitivity: 'base' }));
+
+  const handleDeleteUnlinkedUser = async (userId: string) => {
+    setConfirmDeleteId(null);
+    try {
+      await authClient.deleteUser(userId);
+      onUsersChange((prev) => prev.filter((u) => u.id !== userId));
+    } catch {}
+  };
+
   return (
+    <>
     <div style={css('background:#fff;border:1px solid #e2e5de;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,0.02);overflow:visible;position:relative;z-index:10')}>
       <div style={css('display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #eef1ea;flex-wrap:wrap;gap:10px;position:relative;z-index:40;border-top-left-radius:14px;border-top-right-radius:14px;background:#fff;overflow:visible')}>
         <div style={css('font-size:13.5px;font-weight:700;color:#15191e')}>User &amp; Role <span style={css('color:#9aa097;font-weight:500')}>· {filteredEngineers.length}</span></div>
@@ -467,6 +486,110 @@ function EngineersTable({
         </div>
       )}
     </div>
+
+    {unlinkedUsers.length > 0 && (
+      <div style={css('background:#fff;border:1px solid #e2e5de;border-radius:14px;overflow:visible;margin-top:16px')}>
+        <div style={css('display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #eef1ea;flex-wrap:wrap;gap:10px')}>
+          <div style={css('display:flex;align-items:center;gap:8px;flex-wrap:wrap')}>
+            <span style={css('font-size:14px;font-weight:700')}>Workspace Accounts (No QMS Host)</span>
+            <span style={css('color:#9aa097;font-weight:500;font-size:14px')}>· {unlinkedUsers.length}</span>
+          </div>
+        </div>
+        <div>
+          {unlinkedUsers.map((u, idx) => {
+            const displayName = (u.name || u.username || 'User').trim();
+            const initials = displayName.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase() || 'U';
+            const isUserAdmin = (u.role || 'user').toLowerCase() === 'admin';
+            return (
+              <div
+                key={u.id}
+                style={css(
+                  `display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:${idx === unlinkedUsers.length - 1 ? 'none' : '1px solid #f0f2ec'};gap:12px`
+                )}
+              >
+                <div style={css('display:flex;align-items:center;gap:12px;min-width:0;flex:1')}>
+                  <div style={css("width:32px;height:32px;border-radius:8px;background:#f0f2ec;color:#3c423d;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;flex-shrink:0")}>
+                    {initials}
+                  </div>
+                  <div style={css('min-width:0;flex:1')}>
+                    <div style={css('display:flex;align-items:center;gap:6px;flex-wrap:wrap')}>
+                      <span style={css('font-size:13.5px;font-weight:700;color:#15191e')}>{displayName}</span>
+                      <span
+                        style={css(
+                          `font-size:10.5px;font-weight:700;padding:2px 7.5px;border-radius:5px;font-family:'IBM Plex Mono',monospace;line-height:1.2;user-select:none;` +
+                            (isUserAdmin
+                              ? 'background:#eef2fd;color:#2756d6;border:1px solid #c7d5fa;'
+                              : 'background:#f4f6f1;color:#5c625c;border:1px solid #dde0d9;')
+                        )}
+                      >
+                        {isUserAdmin ? 'Admin' : 'User'}
+                      </span>
+                    </div>
+                    <div style={css('font-size:11px;color:#8a9088;margin-top:2px')}>
+                      ID: {u.username} · No QMS Host
+                    </div>
+                  </div>
+                </div>
+                <div style={css('display:flex;align-items:center;gap:6px;flex-shrink:0')}>
+                  <button
+                    type="button"
+                    className="tap-square"
+                    aria-label={`Edit ${displayName}`}
+                    onClick={() => {
+                      setConfirmDeleteId(null);
+                      onEditRow({
+                        engineerId: '',
+                        name: displayName,
+                        site: 'UTL1',
+                        department: '',
+                        user: u,
+                      });
+                    }}
+                    title="Edit User & Role"
+                    style={css('width:30px;height:30px;border:1px solid #dde0d9;background:#f4f6f1;border-radius:7px;cursor:pointer;color:#3c423d;font-size:13px;display:flex;align-items:center;justify-content:center')}
+                  >
+                    ✏️
+                  </button>
+                  {!isUserAdmin && (
+                    confirmDeleteId === u.id ? (
+                      <div style={css('display:flex;align-items:center;gap:5px')}>
+                        <button
+                          type="button"
+                          className="tap"
+                          onClick={() => handleDeleteUnlinkedUser(u.id)}
+                          style={css("padding:5px 9px;border-radius:6px;border:0;background:#dc2626;color:#fff;font-size:11px;font-weight:600;cursor:pointer;font-family:'Archivo',sans-serif")}
+                        >
+                          Confirm
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDeleteId(null)}
+                          style={css("padding:5px 8px;border-radius:6px;border:1px solid #dde0d9;background:#fff;color:#4a504a;font-size:11px;font-weight:600;cursor:pointer;font-family:'Archivo',sans-serif")}
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        className="tap-square"
+                        aria-label={`Delete ${displayName}`}
+                        onClick={() => setConfirmDeleteId(u.id)}
+                        title="Delete User Account"
+                        style={css('width:30px;height:30px;border:1px solid #fecaca;background:#fef2f2;border-radius:7px;cursor:pointer;color:#dc2626;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center')}
+                      >
+                        ✕
+                      </button>
+                    )
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    )}
+    </>
   );
 }
 

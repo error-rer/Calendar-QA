@@ -385,11 +385,13 @@ export function UsersPanel({
 
     setSavingEdit(true);
     try {
-      vm.updateEngineerQuick(editingTarget.engineerId, {
-        name: cleanName,
-        site: editSite,
-        department: editDept,
-      });
+      if (editingTarget.engineerId) {
+        vm.updateEngineerQuick(editingTarget.engineerId, {
+          name: cleanName,
+          site: editSite,
+          department: editDept,
+        });
+      }
 
       if (
         editingTarget.user &&
