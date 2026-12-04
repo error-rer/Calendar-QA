@@ -213,6 +213,16 @@ export function SummaryDashboard({ vm }: { vm: VM }) {
     return out;
   }, [configuredSites, vm.assignments, vm.removedOptions]);
 
+  // Count distinct main plant sites (e.g. UTL2A/UTL2B belong to UTL2; UTL3A/UTL3T belong to UTL3 -> 3 main sites)
+  const mainSiteCount = useMemo(() => {
+    const roots = new Set<string>();
+    for (const s of targetSitesList) {
+      const m = s.trim().toUpperCase().match(/^(UTL\d+)/);
+      roots.add(m ? m[1] : s.trim().toUpperCase());
+    }
+    return roots.size;
+  }, [targetSitesList]);
+
   const allExpanded = targetSitesList.length > 0 && targetSitesList.every((s) => expandedSites[s] ?? true);
 
   const toggleSite = (site: TargetSite) => {
@@ -937,7 +947,7 @@ export function SummaryDashboard({ vm }: { vm: VM }) {
             </div>
             <div style={css('display:flex;align-items:center;gap:6px;margin-top:14px;min-height:28px')}>
               <span style={css("font-size:11.5px;color:#71786e;font-family:'Archivo',sans-serif;font-weight:500")}>
-                Across {targetSitesList.length} {targetSitesList.length === 1 ? 'site' : 'sites'} (Major, Minor, OFI, OBS, Findings)
+                Across {mainSiteCount} {mainSiteCount === 1 ? 'site' : 'sites'} (Major, Minor, OFI, OBS, Findings)
               </span>
             </div>
           </div>
@@ -952,7 +962,7 @@ export function SummaryDashboard({ vm }: { vm: VM }) {
                 Audit Visits by Site
               </div>
               <div style={css("font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8a9088;margin-top:2px")}>
-                Customer Audits (CA) · {targetSitesList.length} {targetSitesList.length === 1 ? 'Site' : 'Sites'} ({targetSitesList.join(', ')}) · 12 Months · Year {vm.summaryYear}
+                Customer Audits (CA) · {mainSiteCount} {mainSiteCount === 1 ? 'Site' : 'Sites'} ({targetSitesList.join(', ')}) · 12 Months · Year {vm.summaryYear}
               </div>
             </div>
 
@@ -1073,7 +1083,7 @@ export function SummaryDashboard({ vm }: { vm: VM }) {
                 Audit Findings by Site
               </div>
               <div style={css("font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8a9088;margin-top:2px")}>
-                {targetSitesList.length} {targetSitesList.length === 1 ? 'Site' : 'Sites'} ({targetSitesList.join(', ')}) · 12 Months · Year {vm.summaryYear}
+                {mainSiteCount} {mainSiteCount === 1 ? 'Site' : 'Sites'} ({targetSitesList.join(', ')}) · 12 Months · Year {vm.summaryYear}
               </div>
             </div>
 
