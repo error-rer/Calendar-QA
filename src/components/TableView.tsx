@@ -709,10 +709,10 @@ export function TableView({ vm }: { vm: VM }) {
             onChange={(next) => { setSelectedPackages(next); setPage(1); }}
           />
 
-          {/* Customer Filter Multi-Select */}
+          {/* Customer Code Filter Multi-Select */}
           <FilterDropdown
-            label="Customers"
-            allLabel="All Customers"
+            label="Customer Codes"
+            allLabel="All Customer Codes"
             options={filterOptions.customers}
             selected={selectedCustomers}
             onChange={(next) => { setSelectedCustomers(next); setPage(1); }}
@@ -733,7 +733,7 @@ export function TableView({ vm }: { vm: VM }) {
   const SORT_CHOICES: [string, string][] = [
     ['date:asc', 'Date, oldest first'],
     ['date:desc', 'Date, newest first'],
-    ['customer:asc', 'Customer, A–Z'],
+    ['customer:asc', 'Customer Code, A–Z'],
     ['site:asc', 'Site'],
     ['auditor:asc', 'QMS Host, A–Z'],
   ];
@@ -843,7 +843,7 @@ export function TableView({ vm }: { vm: VM }) {
               type="text"
               value={search}
               onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-              placeholder={vm.isMobile ? 'Search customer, site, host…' : 'Search date, customer, site, standard, purpose, target package, customer name, QMS host...'}
+              placeholder={vm.isMobile ? 'Search customer code, site, host…' : 'Search date, customer code, site, standard, purpose, target package, customer name, QMS host...'}
               aria-label="Search audits"
               style={css("width:100%;box-sizing:border-box;border:1px solid #dde0d9;border-radius:8px;padding:8px 30px 8px 12px;font-size:12.5px;font-family:'Archivo',sans-serif;color:#23282a;outline:none;background:#fafbfa")}
             />
@@ -966,7 +966,7 @@ export function TableView({ vm }: { vm: VM }) {
                 const isCustomer = row.auditType === 'Customer Audit';
                 const isConfirmingDelete = deleteConfirmId === row.id;
                 const seriesDays = isConfirmingDelete ? getSeriesSiblings(vm.assignments, row.assignment).length : 1;
-                const title = isCustomer ? (row.customer || 'Customer not set') : (row.auditCategory || 'Internal Audit');
+                const title = isCustomer ? (row.customer || 'Customer Code not set') : (row.auditCategory || 'Internal Audit');
                 // Every field of this appointment's Create form, except the date, type and title shown above.
                 const titleKey: TableColumnKey = isCustomer ? 'customer' : 'auditCategory';
                 const details = TABLE_COLUMNS

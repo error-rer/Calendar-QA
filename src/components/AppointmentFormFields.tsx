@@ -2826,15 +2826,15 @@ export function AppointmentFormFields({
               />
             </fieldset>
 
-            {/* ROW 2: CUSTOMER | END CUSTOMER */}
+            {/* ROW 2: CUSTOMER CODE | END CUSTOMER */}
             <fieldset className="appt-fieldset" style={fld}>
-              <legend className="appt-fieldset-legend"><label htmlFor={id('customer')}>CUSTOMER <span style={{ color: '#dc2626' }}>*</span></label></legend>
+              <legend className="appt-fieldset-legend"><label htmlFor={id('customer')}>CUSTOMER CODE <span style={{ color: '#dc2626' }}>*</span></label></legend>
               <AutocompleteInput
                 id={id('customer')}
                 tabIndex={3}
                 value={v.customer}
                 onChange={(customer) => onChange({ customer: customer.replace(/^\$+/, '') })}
-                placeholder="Type or select customer..."
+                placeholder="Type or select customer code..."
                 suggestions={customerSuggestions}
                 onAddNew={(newCust) => {
                   const clean = newCust.replace(/^\$+/, '').trim();

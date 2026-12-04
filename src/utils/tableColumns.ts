@@ -22,7 +22,7 @@ export interface TableColumn {
 export const TABLE_COLUMNS: readonly TableColumn[] = [
   { key: 'date', label: 'DD/MM/YYYY', width: 14 },
   { key: 'auditType', label: 'Audit Type', width: 16 },
-  { key: 'customer', label: 'Customer', only: 'Customer Audit', width: 22 },
+  { key: 'customer', label: 'Customer Code', only: 'Customer Audit', width: 22 },
   { key: 'endCustomer', label: 'End Customer', only: 'Customer Audit', width: 22 },
   { key: 'site', label: 'Site', width: 12 },
   { key: 'standard', label: 'Standard', width: 18 },

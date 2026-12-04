@@ -592,7 +592,7 @@ function ApptCard({ chip }: { chip: any }) {
           <div style={css('display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:#5c625c')}>
             {!chip.isInternal ? (
               <>
-                {chip.customer && <div>Customer: <span style={css('color:#15191e;font-weight:600')}>{chip.customer}</span></div>}
+                {chip.customer && <div>Customer Code: <span style={css('color:#15191e;font-weight:600')}>{chip.customer}</span></div>}
                 {chip.endCustomer && <div>End customer: <span style={css('color:#3c423d')}>{chip.endCustomer}</span></div>}
                 {chip.apptPurpose && <div>Purpose: <span style={css('color:#3c423d')}>{chip.apptPurpose}</span></div>}
                 {chip.targetPackage && <div>Target Package: <span style={css('color:#3c423d')}>{chip.targetPackage}</span></div>}
@@ -904,7 +904,7 @@ function Sidebar({ vm, onOpenIncomplete, onOpenPendingResult }: { vm: VM; onOpen
           <MultiSelect label="Standard" items={vm.standardFilterOptions.map((o) => ({ value: o, label: o }))} selected={vm.filterAuditTopic} onToggle={vm.toggleFilterAuditTopic} />
           <MultiSelect label="Site" items={vm.siteOptions.filter((o) => o.value).map((o) => ({ value: o.value, label: o.label }))} selected={vm.filterSite} onToggle={vm.toggleFilterSite} />
           {!vm.isFilterIA && (
-            <MultiSelect label="Customer" items={vm.companyNames.map((o) => ({ value: o, label: o }))} selected={vm.filterCompany} onToggle={vm.toggleFilterCompany} />
+            <MultiSelect label="Customer Code" items={vm.companyNames.map((o) => ({ value: o, label: o }))} selected={vm.filterCompany} onToggle={vm.toggleFilterCompany} />
           )}
           {!vm.isFilterIA && (
             <MultiSelect label="Purpose" items={vm.auditTypes.map((o) => ({ value: o, label: o }))} selected={vm.filterAuditType} onToggle={vm.toggleFilterAuditType} />
@@ -981,11 +981,10 @@ function Sidebar({ vm, onOpenIncomplete, onOpenPendingResult }: { vm: VM; onOpen
             ))}
           </div>
           {/* Card title colour: a Customer Audit stays red until it is confirmed (see getApptCardColors). */}
-          <div style={css("font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;color:#9aa097;letter-spacing:.45px;margin:12px 0 8px")}>TEXT COLOR</div>
+          <div style={css("font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;color:#9aa097;letter-spacing:.45px;margin:12px 0 8px")}>RESERVATION STATUS</div>
           <div style={css('display:flex;flex-direction:column;gap:7px')}>
             {([['#15191e', 'Confirmed'], ['#dc2626', 'Tentative']] as const).map(([color, label]) => (
               <div key={label} style={css('display:flex;align-items:center;gap:6px')}>
-                <span aria-hidden="true" style={css(`width:10px;flex-shrink:0;text-align:center;font-size:11px;font-weight:700;line-height:1;color:${color}`)}>A</span>
                 <span style={css(`font-size:10.5px;line-height:1.25;font-weight:600;color:${color}`)}>{label}</span>
               </div>
             ))}
@@ -1196,7 +1195,7 @@ function SearchRowItem({ dateLabel, chip, isLast }: { dateLabel: string; chip: a
           <div style={css('display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:#5c625c')}>
             {!chip.isInternal ? (
               <>
-                {chip.customer && <div>Customer: <span style={css('color:#15191e;font-weight:600')}>{chip.customer}</span></div>}
+                {chip.customer && <div>Customer Code: <span style={css('color:#15191e;font-weight:600')}>{chip.customer}</span></div>}
                 {chip.endCustomer && <div>End customer: <span style={css('color:#3c423d')}>{chip.endCustomer}</span></div>}
                 {chip.apptPurpose && <div>Purpose: <span style={css('color:#3c423d')}>{chip.apptPurpose}</span></div>}
                 {chip.targetPackage && <div>Target Package: <span style={css('color:#3c423d')}>{chip.targetPackage}</span></div>}

@@ -19,7 +19,7 @@ export function DetailPanel({ vm: _vm }: { vm: VM }) {
               <>
                 {detail.customer ? (
                   <div style={css('font-size:12px;color:#3c423d;font-weight:500')}>
-                    Customer: <span style={css('color:#15191e;font-weight:600')}>{detail.customer}</span>
+                    Customer Code: <span style={css('color:#15191e;font-weight:600')}>{detail.customer}</span>
                   </div>
                 ) : null}
                 {detail.endCustomer ? (

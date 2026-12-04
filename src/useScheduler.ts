@@ -2493,7 +2493,7 @@ export function useScheduler() {
       });
     }
     if (isCustomer && isCustomerChanged) {
-      changes.push({ name: 'Customer', oldVal: oldCustomer, newVal: newCustomer });
+      changes.push({ name: 'Customer Code', oldVal: oldCustomer, newVal: newCustomer });
     }
     if (isCustomer && isEndCustomerChanged) {
       changes.push({ name: 'End Customer', oldVal: oldEndCustomer, newVal: newEndCustomer });
@@ -3572,7 +3572,7 @@ export function useScheduler() {
 
   const entityNameMap: Record<OptionListField, string> = {
     siteCodeOptions: 'Site',
-    customerOptions: 'Customer',
+    customerOptions: 'Customer Code',
     endCustomerOptions: 'End Customer',
     auditorOptions: 'QMS Host',
     customerDepartmentOptions: 'Customer Audit Standard',

@@ -104,7 +104,7 @@
 
 ### 2.1 ไซต์
 
-ปฏิทินครอบคลุม 3 ไซต์หลัก (โดยมีไซต์ย่อย `UTL2A`, `UTL2B` ภายใต้ `UTL2` และ `UTL3A`, `UTL3T` ภายใต้ `UTL3`) แต่ละไซต์มีสีประจำที่ใช้กับแถบด้านซ้ายของการ์ด สีปัจจุบันดูได้ที่ **Site Color Code** ในแถบด้านข้างของหน้า Schedule ผู้ดูแลระบบเปลี่ยนสี รวมถึงเพิ่มหรือลบไซต์ได้ที่ **Manage → Options → Site** (ช่องสีข้างแต่ละไซต์) กฎ `Shutdown Plant` ล็อกได้เฉพาะรหัสไซต์ด้านล่างนี้เท่านั้น
+ปฏิทินใช้รายการไซต์ที่ตั้งค่าไว้ใน **Manage → Options → Site** (ค่าเริ่มต้นคือ 3 ไซต์หลักและไซต์ย่อยด้านล่าง) โดยแต่ละไซต์มีสีประจำที่ใช้กับแถบด้านซ้ายของการ์ด สีปัจจุบันดูได้ที่ **Site Color Code** ในแถบด้านข้างของหน้า Schedule ผู้ดูแลระบบเปลี่ยนสี รวมถึงเพิ่ม จัดลำดับ หรือลบไซต์ได้ที่ **Manage → Options → Site** (ช่องสีข้างแต่ละไซต์) ซึ่งจะอัปเดตเชื่อมโยงไปยังหน้า **Summary**, **Filter**, **Appointment** และกฎ `Shutdown Plant` โดยอัตโนมัติ
 
 | ไซต์ | สีเริ่มต้น |
 |---|---|
@@ -201,7 +201,7 @@
 
 **การกรอกฟิลด์**
 
-1. **Customer** และ **End Customer** รับได้ค่าเดียว พิมพ์ตัวอักษรขึ้นต้นเพื่อกรองรายการ (ไม่สนตัวพิมพ์เล็ก-ใหญ่) หรือพิมพ์ชื่อใหม่
+1. **Customer Code** และ **End Customer** รับได้ค่าเดียว พิมพ์ตัวอักษรขึ้นต้นเพื่อกรองรายการ (ไม่สนตัวพิมพ์เล็ก-ใหญ่) หรือพิมพ์ชื่อใหม่
 
    ![ฟิลด์ Customer พร้อมรายการที่กรองแล้ว](../images/steps/th/field-1-single.webp)
 
@@ -241,7 +241,7 @@
 
 ### 3.3 ค้นหา แก้ไข หรือลบนัดหมาย
 
-1. กรองปฏิทินด้วยตัวกรองที่แถบด้านข้าง: **Audit Type**, **QMS Host**, **Standard**, **Site**, **Customer**, **Purpose**, **Target Package**, **Customer Name** และ **Audit Category** กด **Clear all** เพื่อล้างตัวกรอง ตัวกรองเปลี่ยนเฉพาะสิ่งที่คุณเห็นเท่านั้น
+1. กรองปฏิทินด้วยตัวกรองที่แถบด้านข้าง: **Audit Type**, **QMS Host**, **Standard**, **Site**, **Customer Code**, **Purpose**, **Target Package**, **Customer Name** และ **Audit Category** กด **Clear all** เพื่อล้างตัวกรอง ตัวกรองเปลี่ยนเฉพาะสิ่งที่คุณเห็นเท่านั้น
 
    ![ทำเครื่องหมายที่ตัวกรองในแถบด้านข้างและปุ่ม Clear all](../images/steps/th/find-1-filters.webp)
 
@@ -333,7 +333,7 @@
 
 ### 5.2 ตัวเลือกในแบบฟอร์ม
 
-1. เปิด **Manage → Options** ระบบแสดงทุกกลุ่ม: **Site** (พร้อมช่องสี), **Standard** (Internal Audit และ Customer Audit), **Customer**, **End Customer**, **Purpose**, **Target Package**, **Customer Name** และ **Audit Category** เลือกช่องสีของไซต์เพื่อเปลี่ยนสี
+1. เปิด **Manage → Options** ระบบแสดงทุกกลุ่ม: **Site** (พร้อมช่องสี), **Standard** (Internal Audit และ Customer Audit), **Customer Code**, **End Customer**, **Purpose**, **Target Package**, **Customer Name** และ **Audit Category** เลือกช่องสีของไซต์เพื่อเปลี่ยนสี
 
    ![ทำเครื่องหมายที่แท็บ Options และช่องสีของไซต์](../images/steps/th/options-1-groups.webp)
 

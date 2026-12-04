@@ -549,9 +549,9 @@ export function getMissingFields(a: Assignment | any): string[] {
       : Boolean(rawSite && String(rawSite).trim());
     if (!hasSite) missing.push('Site');
 
-    // 3. CUSTOMER
+    // 3. CUSTOMER CODE
     const hasCustomer = Boolean(a.customer && String(a.customer).trim());
-    if (!hasCustomer) missing.push('Customer');
+    if (!hasCustomer) missing.push('Customer Code');
 
     // 4. END CUSTOMER
     const hasEndCustomer = Boolean(a.endCustomer && String(a.endCustomer).trim());

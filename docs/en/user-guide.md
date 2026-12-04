@@ -104,7 +104,7 @@ Select your name to open the account menu:
 
 ### 2.1 Sites
 
-The calendar covers 3 main sites (with sub-sites `UTL2A`, `UTL2B` under `UTL2`, and `UTL3A`, `UTL3T` under `UTL3`). Each has a color used for the strip on the left edge of its cards. The current colors are under **Site Color Code** in the Schedule sidebar. Administrators can change a color, and add or remove sites, in **Manage → Options → Site** (the color square beside each site). A `Shutdown Plant` rule can lock only the site codes below.
+The calendar uses the sites configured in **Manage → Options → Site** (defaulting to the 3 main UTAC sites and sub-sites below). Each has a color used for the strip on the left edge of its cards. The current colors are under **Site Color Code** in the Schedule sidebar. Administrators can change a color, and add, reorder, or remove sites, in **Manage → Options → Site** (the color square beside each site); these changes automatically sync across **Summary**, **Filter**, **Appointment**, and **Shutdown Plant** rules.
 
 | Site | Default color |
 |---|---|
@@ -201,7 +201,7 @@ Day cells show whether a date accepts audits. Always read the label on the cell.
 
 **Filling the fields**
 
-1. **Customer** and **End Customer** take one value. Type the first letters to filter the list (capitals do not matter), or type a new name.
+1. **Customer Code** and **End Customer** take one value. Type the first letters to filter the list (capitals do not matter), or type a new name.
 
    ![The Customer field with a filtered list.](../images/steps/en/field-1-single.webp)
 
@@ -241,7 +241,7 @@ Day cells show whether a date accepts audits. Always read the label on the cell.
 
 ### 3.3 Find, edit, or delete an appointment
 
-1. Narrow the calendar with the sidebar filters: **Audit Type**, **QMS Host**, **Standard**, **Site**, **Customer**, **Purpose**, **Target Package**, **Customer Name** and **Audit Category**. **Clear all** removes them. Filters change only what you see.
+1. Narrow the calendar with the sidebar filters: **Audit Type**, **QMS Host**, **Standard**, **Site**, **Customer Code**, **Purpose**, **Target Package**, **Customer Name** and **Audit Category**. **Clear all** removes them. Filters change only what you see.
 
    ![The sidebar filters and Clear all marked.](../images/steps/en/find-1-filters.webp)
 
@@ -333,7 +333,7 @@ Day cells show whether a date accepts audits. Always read the label on the cell.
 
 ### 5.2 Form options
 
-1. Open **Manage → Options**. Every group is listed: **Site** (with its color square), **Standard** (Internal Audit and Customer Audit), **Customer**, **End Customer**, **Purpose**, **Target Package**, **Customer Name** and **Audit Category**. Select a site's color square to change its color.
+1. Open **Manage → Options**. Every group is listed: **Site** (with its color square), **Standard** (Internal Audit and Customer Audit), **Customer Code**, **End Customer**, **Purpose**, **Target Package**, **Customer Name** and **Audit Category**. Select a site's color square to change its color.
 
    ![The Options tab and a site color square marked.](../images/steps/en/options-1-groups.webp)
 

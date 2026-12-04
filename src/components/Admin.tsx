@@ -913,7 +913,7 @@ function OptionsPanel({ vm }: { vm: VM }) {
         onReorderCustomer={vm.reorderCustomerDepartmentOptions}
       />
       <TagListEditor
-        title="Customer"
+        title="Customer Code"
         count={vm.customerOptions.length}
         values={vm.customerOptions}
         onAdd={vm.addCustomerOption}
