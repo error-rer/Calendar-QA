@@ -154,11 +154,11 @@
 <tr><td>1</td><td>White</td><td>Normal working day</td><td>Allowed</td><td>Allowed</td></tr>
 <tr><td>2</td><td>Gray</td><td><code>Public Holiday</code></td><td>Not booked; skipped inside a date range</td><td>Not booked; skipped inside a date range</td></tr>
 <tr><td>3</td><td>Blue</td><td><code>No Customer Audits</code></td><td>Blocked: a CA range that includes this day cannot be saved</td><td>Allowed</td></tr>
-<tr><td>4</td><td>Blue</td><td><code>Shutdown Plant</code></td><td>Allowed</td><td>Allowed only at sites the rule does not lock</td></tr>
+<tr><td>4</td><td>Blue</td><td><code>Shutdown Plant</code></td><td>Allowed only at sites the rule does not lock</td><td>Allowed only at sites the rule does not lock</td></tr>
 </tbody></table></div>
 <ul>
 <li>Weekends and public holidays inside a date range are skipped and the other days are booked. If every day in the range is skipped, the app refuses to save. Weekend and holiday cells cannot be clicked, unless an appointment is already on them.</li>
-<li>When a range includes a <code>No Customer Audits</code> day, the form switches to <strong>Internal Audit</strong>. Sites locked by <code>Shutdown Plant</code> are removed from an IA&#39;s <strong>Site</strong>.</li>
+<li>When a range includes a <code>No Customer Audits</code> day, the form switches to <strong>Internal Audit</strong>. Sites locked by <code>Shutdown Plant</code> are removed from <strong>Site</strong> for both CA and IA.</li>
 <li>These rules apply only to days an appointment does not already hold. If a day becomes a holiday or a restricted day after an appointment was booked on it, the appointment can still be opened, edited and moved away. It cannot be moved onto another restricted day.</li>
 <li>Holiday rules never move or delete existing appointments.</li>
 </ul>
@@ -269,7 +269,7 @@
 <figure><a class="shot" href="../images/steps/en/review-2-details.webp" target="_blank" rel="noopener" title="Open full size in a new tab"><img src="../images/steps/en/review-2-details.webp" alt="A card's details shown in the day list." width="1752" height="970" loading="lazy" decoding="async"></a></figure>
 </li>
 </ol>
-<aside class="callout note" role="note"><span class="badge">Note</span><p>If something is wrong, tell the User who planned it rather than changing it without approval. Before an IA on a <code>Shutdown Plant</code> day, confirm your site is not locked.</p>
+<aside class="callout note" role="note"><span class="badge">Note</span><p>If something is wrong, tell the User who planned it rather than changing it without approval. Before an audit on a <code>Shutdown Plant</code> day, confirm your site is not locked.</p>
 </aside>
 <h3 id="42-record-results"><span class="num">4.2</span><span class="ht">Record results</span><a class="anchor" href="#42-record-results" aria-label="Link to this section: Record results"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.6 2.6 0 0 1 3.7 3.7L10.7 8.2M9 11.5l-1.2 1.2a2.6 2.6 0 0 1-3.7-3.7L5.3 7.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></h3>
 <ol>

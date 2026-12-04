@@ -146,10 +146,10 @@ Day cells show whether a date accepts audits. Always read the label on the cell.
 | 1 | White | Normal working day | Allowed | Allowed |
 | 2 | Gray | `Public Holiday` | Not booked; skipped inside a date range | Not booked; skipped inside a date range |
 | 3 | Blue | `No Customer Audits` | Blocked: a CA range that includes this day cannot be saved | Allowed |
-| 4 | Blue | `Shutdown Plant` | Allowed | Allowed only at sites the rule does not lock |
+| 4 | Blue | `Shutdown Plant` | Allowed only at sites the rule does not lock | Allowed only at sites the rule does not lock |
 
 - Weekends and public holidays inside a date range are skipped and the other days are booked. If every day in the range is skipped, the app refuses to save. Weekend and holiday cells cannot be clicked, unless an appointment is already on them.
-- When a range includes a `No Customer Audits` day, the form switches to **Internal Audit**. Sites locked by `Shutdown Plant` are removed from an IA's **Site**.
+- When a range includes a `No Customer Audits` day, the form switches to **Internal Audit**. Sites locked by `Shutdown Plant` are removed from **Site** for both CA and IA.
 - These rules apply only to days an appointment does not already hold. If a day becomes a holiday or a restricted day after an appointment was booked on it, the appointment can still be opened, edited and moved away. It cannot be moved onto another restricted day.
 - Holiday rules never move or delete existing appointments.
 
@@ -273,7 +273,7 @@ Day cells show whether a date accepts audits. Always read the label on the cell.
    ![A card's details shown in the day list.](../images/steps/en/review-2-details.webp)
 
 > [!NOTE]
-> If something is wrong, tell the User who planned it rather than changing it without approval. Before an IA on a `Shutdown Plant` day, confirm your site is not locked.
+> If something is wrong, tell the User who planned it rather than changing it without approval. Before an audit on a `Shutdown Plant` day, confirm your site is not locked.
 
 ### 4.2 Record results
 

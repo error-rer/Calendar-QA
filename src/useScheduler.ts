@@ -1764,10 +1764,11 @@ export function useScheduler() {
       }
     }
 
-    if (d.sectionType === 'internal') {
+    {
+      const siteField = d.sectionType === 'internal' ? d.site2 : d.site1;
       const { sites: shutdownSites, dateMap } = getShutdownSitesForRange(dateFrom, dateTo, S.customHolidays);
-      if (shutdownSites.length > 0 && d.site2) {
-        const selectedSites = d.site2.split(/[/,]/).map((s) => normalizeSite(s).toUpperCase()).filter(Boolean);
+      if (shutdownSites.length > 0 && siteField) {
+        const selectedSites = siteField.split(/[/,]/).map((s) => normalizeSite(s).toUpperCase()).filter(Boolean);
         const conflictingSites = selectedSites.filter((s) => shutdownSites.includes(s));
         if (conflictingSites.length > 0) {
           const conflictEntries = Object.entries(dateMap).filter(([_, sList]) =>
@@ -2225,10 +2226,11 @@ export function useScheduler() {
       }
     }
 
-    if (d.sectionType === 'internal') {
+    {
+      const siteField = d.sectionType === 'internal' ? d.site2 : d.site1;
       const { sites: shutdownSites, dateMap } = getShutdownSitesForRange(dateFrom, dateTo, S.customHolidays, heldDates);
-      if (shutdownSites.length > 0 && d.site2) {
-        const selectedSites = d.site2.split(/[/,]/).map((s) => normalizeSite(s).toUpperCase()).filter(Boolean);
+      if (shutdownSites.length > 0 && siteField) {
+        const selectedSites = siteField.split(/[/,]/).map((s) => normalizeSite(s).toUpperCase()).filter(Boolean);
         const conflictingSites = selectedSites.filter((s) => shutdownSites.includes(s));
         if (conflictingSites.length > 0) {
           const conflictEntries = Object.entries(dateMap).filter(([_, sList]) =>

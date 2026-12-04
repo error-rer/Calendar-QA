@@ -2670,22 +2670,23 @@ export function AppointmentFormFields({
   );
   const isDateInternalOnly = customerClosedDays.length > 0;
 
-  // Shutdown sites across the new days of the selected date range (Internal Audits only)
+  // Shutdown sites across the new days of the selected date range (applies to both Customer & Internal Audits)
   const shutdownInfo = useMemo(() => {
     return getShutdownSitesForRange(v.dateFrom, v.dateTo, undefined, heldDates);
   }, [v.dateFrom, v.dateTo, heldDates]);
   const shutdownSites = shutdownInfo.sites;
 
   useEffect(() => {
-    const currentIntSite = v.site || v.site2 || '';
-    if (v.sectionType === 'internal' && shutdownSites.length > 0 && currentIntSite) {
-      const selected = currentIntSite.split(/[/,]/).map((s) => normalizeSite(s.trim())).filter(Boolean);
+    const currentSite = v.site || (v.sectionType === 'internal' ? v.site2 : v.site1) || '';
+    if (shutdownSites.length > 0 && currentSite) {
+      const selected = currentSite.split(/[/,]/).map((s) => normalizeSite(s.trim())).filter(Boolean);
       const filtered = selected.filter((s) => !shutdownSites.includes(s));
       if (filtered.length !== selected.length) {
-        onChange({ site: filtered.join('/'), site2: filtered.join('/') });
+        const nextSite = filtered.join('/');
+        onChange(v.sectionType === 'internal' ? { site: nextSite, site2: nextSite } : { site: nextSite, site1: nextSite });
       }
     }
-  }, [shutdownSites, v.sectionType, v.site, v.site2, onChange]);
+  }, [shutdownSites, v.sectionType, v.site, v.site1, v.site2, onChange]);
 
   useEffect(() => {
     if (isDateInternalOnly && v.sectionType !== 'internal') {
@@ -2820,6 +2821,7 @@ export function AppointmentFormFields({
                 value={v.site || v.site1}
                 onChange={(site1) => onChange({ site: site1, site1 })}
                 siteOptions={customerSiteOptions}
+                disabledSites={shutdownSites}
                 hasError={errCustSite}
               />
             </fieldset>

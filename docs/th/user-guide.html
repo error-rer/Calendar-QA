@@ -154,11 +154,11 @@
 <tr><td>1</td><td>ขาว</td><td>วันทำงานปกติ</td><td>อนุญาต</td><td>อนุญาต</td></tr>
 <tr><td>2</td><td>เทา</td><td><code>Public Holiday</code></td><td>ไม่ถูกจอง และถูกข้ามเมื่ออยู่ในช่วงวันที่</td><td>ไม่ถูกจอง และถูกข้ามเมื่ออยู่ในช่วงวันที่</td></tr>
 <tr><td>3</td><td>น้ำเงิน</td><td><code>No Customer Audits</code></td><td>ห้าม: ช่วงวันที่ของ CA ที่มีวันดังกล่าวอยู่ด้วยจะบันทึกไม่ได้</td><td>อนุญาต</td></tr>
-<tr><td>4</td><td>น้ำเงิน</td><td><code>Shutdown Plant</code></td><td>อนุญาต</td><td>อนุญาตเฉพาะไซต์ที่กฎไม่ได้ล็อก</td></tr>
+<tr><td>4</td><td>น้ำเงิน</td><td><code>Shutdown Plant</code></td><td>อนุญาตเฉพาะไซต์ที่กฎไม่ได้ล็อก</td><td>อนุญาตเฉพาะไซต์ที่กฎไม่ได้ล็อก</td></tr>
 </tbody></table></div>
 <ul>
 <li>วันเสาร์-อาทิตย์และวันหยุดนักขัตฤกษ์ที่อยู่ในช่วงวันที่จะถูกข้าม และระบบจะจองวันที่เหลือ หากทุกวันในช่วงถูกข้ามทั้งหมด ระบบจะไม่ยอมบันทึก ช่องวันเสาร์-อาทิตย์และวันหยุดคลิกไม่ได้ ยกเว้นมีนัดหมายอยู่ในวันนั้นแล้ว</li>
-<li>เมื่อช่วงวันที่มีวัน <code>No Customer Audits</code> แบบฟอร์มจะเปลี่ยนเป็น <strong>Internal Audit</strong> ส่วนไซต์ที่ถูกล็อกโดย <code>Shutdown Plant</code> จะถูกนำออกจาก <strong>Site</strong> ของ IA</li>
+<li>เมื่อช่วงวันที่มีวัน <code>No Customer Audits</code> แบบฟอร์มจะเปลี่ยนเป็น <strong>Internal Audit</strong> ส่วนไซต์ที่ถูกล็อกโดย <code>Shutdown Plant</code> จะถูกนำออกจาก <strong>Site</strong> ทั้งของ CA และ IA</li>
 <li>กฎเหล่านี้ใช้กับวันที่นัดหมายยังไม่ได้จองไว้เท่านั้น หากวันใดกลายเป็นวันหยุดหรือวันที่มีข้อจำกัดหลังจากจองนัดหมายไว้แล้ว นัดหมายนั้นยังเปิด แก้ไข และย้ายออกได้ตามปกติ แต่จะย้ายไปยังวันที่มีข้อจำกัดวันอื่นไม่ได้</li>
 <li>กฎวันหยุดไม่ย้ายหรือลบนัดหมายที่มีอยู่แล้ว</li>
 </ul>
@@ -269,7 +269,7 @@
 <figure><a class="shot" href="../images/steps/th/review-2-details.webp" target="_blank" rel="noopener" title="เปิดภาพขนาดเต็มในแท็บใหม่"><img src="../images/steps/th/review-2-details.webp" alt="รายละเอียดของการ์ดในรายการของวัน" width="1752" height="970" loading="lazy" decoding="async"></a></figure>
 </li>
 </ol>
-<aside class="callout note" role="note"><span class="badge">หมายเหตุ</span><p>หากข้อมูลไม่ถูกต้อง ให้แจ้ง User ผู้วางแผนการตรวจ แทนการแก้เองโดยไม่ได้รับอนุมัติ ก่อนตรวจ IA ในวัน <code>Shutdown Plant</code> ให้ยืนยันว่าไซต์ของคุณไม่ถูกล็อก</p>
+<aside class="callout note" role="note"><span class="badge">หมายเหตุ</span><p>หากข้อมูลไม่ถูกต้อง ให้แจ้ง User ผู้วางแผนการตรวจ แทนการแก้เองโดยไม่ได้รับอนุมัติ ก่อนตรวจในวัน <code>Shutdown Plant</code> ให้ยืนยันว่าไซต์ของคุณไม่ถูกล็อก</p>
 </aside>
 <h3 id="42-บันทึกผลตรวจ"><span class="num">4.2</span><span class="ht">บันทึกผลตรวจ</span><a class="anchor" href="#42-บันทึกผลตรวจ" aria-label="ลิงก์ไปยังหัวข้อนี้: บันทึกผลตรวจ"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.6 2.6 0 0 1 3.7 3.7L10.7 8.2M9 11.5l-1.2 1.2a2.6 2.6 0 0 1-3.7-3.7L5.3 7.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></h3>
 <ol>
