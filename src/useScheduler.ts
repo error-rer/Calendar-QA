@@ -2112,6 +2112,8 @@ export function useScheduler() {
   };
 
   const openResultsModal = (aid: string) => {
+    const a = S.assignments.find((x) => x.id === aid);
+    if (!a || isInternalAssignment(a)) return;
     setState({ resultsModalOpen: true, resultsTargetId: aid });
   };
   const closeResultsModal = () => {

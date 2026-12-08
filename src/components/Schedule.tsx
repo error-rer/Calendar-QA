@@ -507,16 +507,18 @@ function ApptCard({ chip }: { chip: any }) {
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0, marginLeft: 'auto' }}>
-            <button
-              type="button"
-              className="tap-square"
-              aria-label="Audit Results"
-              onClick={(e) => { e.stopPropagation(); chip.onResults?.(); }}
-              title="Audit Results"
-              style={css('width:30px;height:30px;border:1px solid ' + (hasResults ? '#b8cbf7' : '#dde0d9') + ';background:' + (hasResults ? '#f0f4fe' : '#f4f6f1') + ';border-radius:7px;cursor:pointer;display:flex;align-items:center;justify-content:center')}
-            >
-              <ClipboardCheckIcon size={15} color={hasResults ? '#2756d6' : '#5c625c'} />
-            </button>
+            {!chip.isInternal && (
+              <button
+                type="button"
+                className="tap-square"
+                aria-label="Audit Results"
+                onClick={(e) => { e.stopPropagation(); chip.onResults?.(); }}
+                title="Audit Results"
+                style={css('width:30px;height:30px;border:1px solid ' + (hasResults ? '#b8cbf7' : '#dde0d9') + ';background:' + (hasResults ? '#f0f4fe' : '#f4f6f1') + ';border-radius:7px;cursor:pointer;display:flex;align-items:center;justify-content:center')}
+              >
+                <ClipboardCheckIcon size={15} color={hasResults ? '#2756d6' : '#5c625c'} />
+              </button>
+            )}
             <button
               type="button"
               className="tap-square"
@@ -1138,14 +1140,16 @@ function SearchRowItem({ dateLabel, chip, isLast }: { dateLabel: string; chip: a
 
           {/* Action Buttons */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
-            <button
-              type="button"
-              onClick={(e) => { e.stopPropagation(); chip.onResults?.(); }}
-              title="Audit Results"
-              style={css('width:30px;height:30px;border:1px solid ' + (hasResults ? '#b8cbf7' : '#dde0d9') + ';background:' + (hasResults ? '#f0f4fe' : '#f4f6f1') + ';border-radius:7px;cursor:pointer;display:flex;align-items:center;justify-content:center')}
-            >
-              <ClipboardCheckIcon size={15} color={hasResults ? '#2756d6' : '#5c625c'} />
-            </button>
+            {!chip.isInternal && (
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); chip.onResults?.(); }}
+                title="Audit Results"
+                style={css('width:30px;height:30px;border:1px solid ' + (hasResults ? '#b8cbf7' : '#dde0d9') + ';background:' + (hasResults ? '#f0f4fe' : '#f4f6f1') + ';border-radius:7px;cursor:pointer;display:flex;align-items:center;justify-content:center')}
+              >
+                <ClipboardCheckIcon size={15} color={hasResults ? '#2756d6' : '#5c625c'} />
+              </button>
+            )}
             <button
               type="button"
               onClick={(e) => { e.stopPropagation(); toggleExpand(); }}
