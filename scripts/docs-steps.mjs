@@ -177,13 +177,13 @@ export async function captureSteps(ui) {
   await clickOn({ css: '#create-site1' }, 400);
   await clickOn(T('UTL2', { last: true }), 300);
   await closeLists();
-  await focus({ placeholder: 'Type or select customer...' });
+  await focus({ placeholder: 'Type or select customer code...' });
   await type('Co');
   await stepShot('field-1-single', [
-    { find: { placeholder: 'Type or select customer' }, n: 1, en: 'One value: type the first letters to filter, or a new name', th: 'ค่าเดียว: พิมพ์ตัวอักษรขึ้นต้นเพื่อกรอง หรือพิมพ์ชื่อใหม่', side: 'right', maxw: 260 },
+    { find: { placeholder: 'Type or select customer code' }, n: 1, en: 'One value: type the first letters to filter, or a new name', th: 'ค่าเดียว: พิมพ์ตัวอักษรขึ้นต้นเพื่อกรอง หรือพิมพ์ชื่อใหม่', side: 'right', maxw: 260 },
   ], { frame: FORM });
   await clearField();
-  await pick('Type or select customer...', 'Woodgrove Electronics');
+  await pick('Type or select customer code...', 'Woodgrove Electronics');
   await pick('Type or select end customer', 'Woodgrove Auto');
   await pick('Type or select purpose', 'Annual Audit');
   await focus({ placeholder: 'Type or select target package' });
@@ -244,9 +244,9 @@ export async function captureSteps(ui) {
   await focus({ css: '#create-auditor2' });
   await type('Malee Srisuk');
   await pickTyped('Malee Srisuk');
-  await scrollTo({ title: `Click to select date: ${dayTitle(23)}` });
-  await clickOn({ title: `Click to select date: ${dayTitle(23)}` }, 300);
-  await clickOn({ title: `Click to select date: ${dayTitle(24)}` }, 300);
+  await scrollTo({ title: `Click to select date: ${dayTitle(21)}` });
+  await clickOn({ title: `Click to select date: ${dayTitle(21)}` }, 300);
+  await clickOn({ title: `Click to select date: ${dayTitle(22)}` }, 300);
   await scrollTo({ re: '^STANDARD', tag: 'legend' }, 'start');
   await stepShot('ia-3-fields', [
     { find: [{ re: '^STANDARD', tag: 'legend', closest: 'fieldset' }, { re: '^QMS HOST', tag: 'legend', closest: 'fieldset' }, { re: '^AREA', tag: 'legend', closest: 'fieldset' }], n: 3, en: 'Fill the 5 Internal Audit fields. Area takes several values.', th: 'กรอก 5 ฟิลด์ของ Internal Audit โดย Area เลือกได้หลายค่า', side: 'left', maxw: 260 },
@@ -375,7 +375,7 @@ export async function captureSteps(ui) {
   await focus({ placeholder: 'e.g. Company F' });
   await type('Tailspin Toys');
   await stepShot('options-2-add', [
-    { find: [{ placeholder: 'e.g. Company F' }, B('+ Add', { within: GROUP('Customer') })], n: 2, pad: 4, en: 'Type the value, then + Add (or Enter). Check spelling first.', th: 'พิมพ์ค่า แล้วกด + Add (หรือ Enter) ตรวจตัวสะกดก่อน', side: 'bottom', maxw: 420 },
+    { find: [{ placeholder: 'e.g. Company F' }, B('+ Add', { within: GROUP('Customer Code') })], n: 2, pad: 4, en: 'Type the value, then + Add (or Enter). Check spelling first.', th: 'พิมพ์ค่า แล้วกด + Add (หรือ Enter) ตรวจตัวสะกดก่อน', side: 'bottom', maxw: 420 },
   ]);
   await stepShot('options-3-chip', [
     { find: { text: 'Woodgrove Electronics', grow: { w: 120, h: 20 } }, n: 3, pad: 4, en: 'Drag to reorder. ✕ removes a value no appointment uses.', th: 'ลากเพื่อเรียงลำดับ กด ✕ เพื่อลบค่าที่ไม่มีนัดหมายใช้อยู่', side: 'top', maxw: 460 },
@@ -417,12 +417,13 @@ export async function captureSteps(ui) {
     { find: { title: 'Filter rules list by Public Holidays' }, n: 6, pad: 3, en: "Public Holidays: the year's holidays in date order", th: 'Public Holidays: วันหยุดทั้งปีเรียงตามวันที่', side: 'right', maxw: 280 },
     { find: RULE, n: 6, pad: 3, en: 'Select a holiday to rename it or move its date', th: 'เลือกวันหยุดเพื่อเปลี่ยนชื่อหรือย้ายวันที่', side: 'right', maxw: 260 },
   ]);
-  const DEC11 = { text: '11', within: { re: '^December', grow: { w: 250, h: 200 } } };
-  await scrollTo(DEC11, 'center');
+  const ruleDate = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 11);
+  const RULE_DAY = { text: String(ruleDate.getDate()), within: { re: '^' + ruleDate.toLocaleString('en-US', { month: 'long' }), grow: { w: 250, h: 200 } } };
+  await scrollTo(RULE_DAY, 'center');
   await stepShot('holidays-7-date', [
-    { find: DEC11, n: 7, pad: 4, en: 'Click a date that has a rule', th: 'คลิกวันที่ที่มีกฎอยู่', side: 'right' },
+    { find: RULE_DAY, n: 7, pad: 4, en: 'Click a date that has a rule', th: 'คลิกวันที่ที่มีกฎอยู่', side: 'right' },
   ]);
-  await clickOn(DEC11, 700);
+  await clickOn(RULE_DAY, 700);
   await stepShot('holidays-8-reset', [
     { find: { re: 'Reset to Normal Day$', tag: 'button' }, n: 8, pad: 3, en: 'Reset to Normal Day clears the rule', th: 'Reset to Normal Day ล้างกฎของวันนั้น', side: 'bottom', maxw: 260 },
   ], { frame: HDLG });
@@ -432,7 +433,7 @@ export async function captureSteps(ui) {
   await clickOn(NAV('Table'));
   await stepShot('table-1-filters', [
     { find: { title: 'Search audits' }, n: 1, pad: 3, en: 'Search by text', th: 'ค้นหาด้วยข้อความ', side: 'top' },
-    { find: [{ text: 'All Audits', tag: 'button' }, { re: '^All Customers', tag: 'button' }, { re: '^All QMS Hosts', tag: 'button' }], n: 1, pad: 4, en: 'Filters', th: 'ตัวกรอง', side: 'right' },
+    { find: [{ text: 'All Audits', tag: 'button' }, { re: '^All Customer Codes', tag: 'button' }, { re: '^All QMS Hosts', tag: 'button' }], n: 1, pad: 4, en: 'Filters', th: 'ตัวกรอง', side: 'right' },
     { find: [{ re: '^From:' }, { css: 'input[type=date]', last: true }], n: 1, pad: 4, en: 'From / To dates', th: 'ช่วงวันที่ From / To', side: 'right' },
   ], { crop: 'band', minH: 300 });
   await focus({ title: 'Search audits' });

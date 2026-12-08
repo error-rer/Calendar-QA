@@ -217,7 +217,7 @@ INSERT INTO [dbo].[engineers] ([id],[name],[role],[department],[sub_departments]
 INSERT INTO [dbo].[engineers] ([id],[name],[role],[department],[sub_departments],[site],[host_department]) VALUES (N'e928',N'Unassigned',N'QA',N'QA',N'[]',N'UTL2',N'QA');
 GO
 
--- Data for [dbo].[orders] (193 rows)
+-- Data for [dbo].[orders] (195 rows)
 INSERT INTO [dbo].[orders] ([id],[code],[customer],[product],[plant],[purpose]) VALUES (N'o115',N'NEW-001',N'sdfg',N'sdf',N'U1',N'system audit');
 INSERT INTO [dbo].[orders] ([id],[code],[customer],[product],[plant],[purpose]) VALUES (N'o123',N'NEW-002',N'',N'sdf',N'QMS',N'sdf');
 INSERT INTO [dbo].[orders] ([id],[code],[customer],[product],[plant],[purpose]) VALUES (N'o129',N'NEW-003',N'sdfg',N'sdf',N'U1',N'system audit');
@@ -411,9 +411,16 @@ INSERT INTO [dbo].[orders] ([id],[code],[customer],[product],[plant],[purpose]) 
 INSERT INTO [dbo].[orders] ([id],[code],[customer],[product],[plant],[purpose]) VALUES (N'o891',N'NEW-230',N'',N'Information system',N'QMS',N'');
 INSERT INTO [dbo].[orders] ([id],[code],[customer],[product],[plant],[purpose]) VALUES (N'o896',N'NEW-231',N'',N'QC AFOI / QC Pack / QC Shipping',N'QMS',N'');
 INSERT INTO [dbo].[orders] ([id],[code],[customer],[product],[plant],[purpose]) VALUES (N'o902',N'NEW-233',N'',N'Internal Audit',N'QMS',N'');
+INSERT INTO [dbo].[orders] ([id],[code],[customer],[product],[plant],[purpose]) VALUES (N'od1acde69131f2eb20ac4308c4293256e',N'NEW-194',N'IFX',N'-',N'UTL1',N'Annual Audit');
+INSERT INTO [dbo].[orders] ([id],[code],[customer],[product],[plant],[purpose]) VALUES (N'oaf1661bee2ee1bcc46fb1f40663f9c0f',N'NEW-195',N'',N'WB',N'ESD',N'');
 GO
 
--- Data for [dbo].[activity] (655 rows)
+-- Data for [dbo].[assignments] (2 rows)
+INSERT INTO [dbo].[assignments] ([id],[eng],[order_id],[day],[week],[customer],[end_customer],[area],[major],[minor],[ofi],[request],[purpose],[target_package],[customer_names],[audit_category],[results],[created_at],[updated_at],[department],[site],[auditor],[standard],[audit_type],[confirmation_status]) VALUES (N'ae585f4f764b845a2d9271bf05549376e',N'e830',N'od1acde69131f2eb20ac4308c4293256e',0,35,N'IFX',N'-',N'',0,0,0,0,N'Annual Audit',N'',N'',N'',N'{}',N'2026-12-04T08:04:52.971Z',N'',N'QA',N'UTL1',N'Anna S.',N'ESH',N'customer',N'tentative');
+INSERT INTO [dbo].[assignments] ([id],[eng],[order_id],[day],[week],[customer],[end_customer],[area],[major],[minor],[ofi],[request],[purpose],[target_package],[customer_names],[audit_category],[results],[created_at],[updated_at],[department],[site],[auditor],[standard],[audit_type],[confirmation_status]) VALUES (N'a68ef3c7f3b7431897e8ffb5818b6354f',N'e830',N'oaf1661bee2ee1bcc46fb1f40663f9c0f',0,35,N'',N'',N'WB',0,0,0,0,N'',N'',N'',N'Process',N'{}',N'2026-12-04T08:05:54.103Z',N'',N'QA',N'UTL1',N'Anna S.',N'ESD',N'internal',N'confirm');
+GO
+
+-- Data for [dbo].[activity] (661 rows)
 INSERT INTO [dbo].[activity] ([id],[who],[text],[ago],[color],[action_type],[entity_type],[date],[note],[timestamp]) VALUES (N'act101',N'You',N'added Cherry',N'just now',N'#2756d6',N'',N'',N'',N'',N'');
 INSERT INTO [dbo].[activity] ([id],[who],[text],[ago],[color],[action_type],[entity_type],[date],[note],[timestamp]) VALUES (N'act121',N'You',N'edited NEW-001',N'just now',N'#2756d6',N'',N'',N'',N'',N'');
 INSERT INTO [dbo].[activity] ([id],[who],[text],[ago],[color],[action_type],[entity_type],[date],[note],[timestamp]) VALUES (N'act128',N'You',N'edited NEW-002',N'just now',N'#2756d6',N'',N'',N'',N'',N'');
@@ -1069,10 +1076,15 @@ INSERT INTO [dbo].[activity] ([id],[who],[text],[ago],[color],[action_type],[ent
 INSERT INTO [dbo].[activity] ([id],[who],[text],[ago],[color],[action_type],[entity_type],[date],[note],[timestamp]) VALUES (N'act_a86bac3a-3922-4651-8f41-77aa94be9182',N'You',N'Updated appointment "Customer Audit - UTL2 (01/12/2026)": changed [Date] to "01/12/2026 - 02/12/2026", [QMS Host] to "Anna S."',N'just now',N'#2756d6',N'',N'',N'',N'',N'');
 INSERT INTO [dbo].[activity] ([id],[who],[text],[ago],[color],[action_type],[entity_type],[date],[note],[timestamp]) VALUES (N'act_09d11ec8-2d7f-4dac-b328-223d5f8a2297',N'You',N'removed CA · Customer Audit - UTL2 appointment',N'just now',N'#d9534f',N'',N'',N'',N'',N'');
 INSERT INTO [dbo].[activity] ([id],[who],[text],[ago],[color],[action_type],[entity_type],[date],[note],[timestamp]) VALUES (N'act_70fc2dd1-31e0-4ec5-affd-2c5909a4ea2b',N'You',N'removed IA - UTL2 appointment',N'just now',N'#d9534f',N'',N'',N'',N'',N'');
+INSERT INTO [dbo].[activity] ([id],[who],[text],[ago],[color],[action_type],[entity_type],[date],[note],[timestamp]) VALUES (N'act_2b90fe2d-6234-419d-a98d-a53c97bcbdcf',N'You',N'created CA · IFX',N'just now',N'#2756d6',N'',N'',N'',N'',N'');
+INSERT INTO [dbo].[activity] ([id],[who],[text],[ago],[color],[action_type],[entity_type],[date],[note],[timestamp]) VALUES (N'act_57b18c85-ab6b-45d3-8760-d45e73418a67',N'You',N'created IA · WB',N'just now',N'#2756d6',N'',N'',N'',N'',N'');
+INSERT INTO [dbo].[activity] ([id],[who],[text],[ago],[color],[action_type],[entity_type],[date],[note],[timestamp]) VALUES (N'act_ec7893ff-6d1e-4782-b554-f10ac923db9b',N'You',N'created CA · Customer Audit',N'just now',N'#2756d6',N'',N'',N'',N'',N'');
+INSERT INTO [dbo].[activity] ([id],[who],[text],[ago],[color],[action_type],[entity_type],[date],[note],[timestamp]) VALUES (N'act_370d5cf0-3bb7-47cb-8507-42d8594336d5',N'You',N'created CA · Customer Audit',N'just now',N'#2756d6',N'',N'',N'',N'',N'');
+INSERT INTO [dbo].[activity] ([id],[who],[text],[ago],[color],[action_type],[entity_type],[date],[note],[timestamp]) VALUES (N'act_171670fd-3805-47bc-bd59-4169b91cd8cc',N'You',N'removed CA · Customer Audit appointment',N'just now',N'#d9534f',N'',N'',N'',N'',N'');
+INSERT INTO [dbo].[activity] ([id],[who],[text],[ago],[color],[action_type],[entity_type],[date],[note],[timestamp]) VALUES (N'act_46f5693f-ea55-4866-8794-c380f4b18c83',N'You',N'removed CA · Customer Audit appointment',N'just now',N'#d9534f',N'',N'',N'',N'',N'');
 GO
 
--- Data for [dbo].[options] (100 rows)
-INSERT INTO [dbo].[options] ([category],[value],[meta]) VALUES (N'internal_department',N'ESD',N'');
+-- Data for [dbo].[options] (106 rows)
 INSERT INTO [dbo].[options] ([category],[value],[meta]) VALUES (N'purpose_options',N'asd',N'');
 INSERT INTO [dbo].[options] ([category],[value],[meta]) VALUES (N'purpose_options',N'site qualification',N'');
 INSERT INTO [dbo].[options] ([category],[value],[meta]) VALUES (N'purpose_options',N'product qualification',N'');
@@ -1170,8 +1182,15 @@ INSERT INTO [dbo].[options] ([category],[value],[meta]) VALUES (N'_order_site_co
 INSERT INTO [dbo].[options] ([category],[value],[meta]) VALUES (N'_order_site_code',N'["UTL1","UTL2","UTL2A","UTL3","UTL2B","UTL3A","UTL3T"]',N'');
 INSERT INTO [dbo].[options] ([category],[value],[meta]) VALUES (N'_order_site_code',N'["UTL1","UTL2","UTL2A","UTL2B","UTL3","UTL3A","UTL3T"]',N'');
 INSERT INTO [dbo].[options] ([category],[value],[meta]) VALUES (N'site_code',N'UTL2A',N'');
-INSERT INTO [dbo].[options] ([category],[value],[meta]) VALUES (N'site_code',N'UTL1',N'');
 INSERT INTO [dbo].[options] ([category],[value],[meta]) VALUES (N'site_code',N'UTL2',N'');
+INSERT INTO [dbo].[options] ([category],[value],[meta]) VALUES (N'customer_name',N'IFX',N'');
+INSERT INTO [dbo].[options] ([category],[value],[meta]) VALUES (N'purpose',N'Annual Audit',N'');
+INSERT INTO [dbo].[options] ([category],[value],[meta]) VALUES (N'end_customer',N'-',N'');
+INSERT INTO [dbo].[options] ([category],[value],[meta]) VALUES (N'audit_category',N'-',N'');
+INSERT INTO [dbo].[options] ([category],[value],[meta]) VALUES (N'audit_category',N'Process',N'');
+INSERT INTO [dbo].[options] ([category],[value],[meta]) VALUES (N'internal_department',N'ESD',N'');
+INSERT INTO [dbo].[options] ([category],[value],[meta]) VALUES (N'site_code',N'UTL1',N'');
+INSERT INTO [dbo].[options] ([category],[value],[meta]) VALUES (N'customer_department',N'ESH',N'');
 GO
 
 -- Data for [dbo].[users] (3 rows)
@@ -1187,7 +1206,7 @@ INSERT INTO [dbo].[sessions] ([token_hash],[user_id],[expires_at],[created_at]) 
 INSERT INTO [dbo].[sessions] ([token_hash],[user_id],[expires_at],[created_at]) VALUES (N'1e6a8a22e9aae5120e04b3cb078cf09839a5cb4d365a375c1e3246fdde73dc8a',N'usr_1794276678228_277fy',N'2026-12-04T11:52:03.938Z',N'2026-12-03 23:52:03');
 GO
 
--- Data for [dbo].[history_log] (137 rows)
+-- Data for [dbo].[history_log] (149 rows)
 INSERT INTO [dbo].[history_log] ([id],[created_at],[user_id],[user_name],[action_type],[entity_type],[description],[metadata]) VALUES (N'hist_9ad12a5b-9b6b-46ad-9f07-abdc00290cf4',N'2026-12-02T06:53:46.555Z',N'usr_1794276678228_277fy',N'12345678',N'DELETE',N'TARGET_PACKAGE',N'Deleted Target Package tag "1"',N'{}');
 INSERT INTO [dbo].[history_log] ([id],[created_at],[user_id],[user_name],[action_type],[entity_type],[description],[metadata]) VALUES (N'hist_20e1c3f9-4ec3-4e3b-9c41-f7010c6426be',N'2026-12-02T06:53:49.713Z',N'usr_1794276678228_277fy',N'12345678',N'DELETE',N'CUSTOMER_NAME',N'Deleted Customer Name tag "P&C"',N'{}');
 INSERT INTO [dbo].[history_log] ([id],[created_at],[user_id],[user_name],[action_type],[entity_type],[description],[metadata]) VALUES (N'hist_0d151bc3-1dd2-4152-ba8a-0b0448084926',N'2026-12-02T06:53:51.289Z',N'usr_1794276678228_277fy',N'12345678',N'DELETE',N'CUSTOMER_NAME',N'Deleted Customer Name tag "Pwr"',N'{}');
@@ -1325,6 +1344,18 @@ INSERT INTO [dbo].[history_log] ([id],[created_at],[user_id],[user_name],[action
 INSERT INTO [dbo].[history_log] ([id],[created_at],[user_id],[user_name],[action_type],[entity_type],[description],[metadata]) VALUES (N'hist_0218c29d-dd84-48ac-a79c-f365e1d59669',N'2026-12-04T06:51:53.145Z',N'usr_1794276678228_277fy',N'12345678',N'UPDATE',N'APPOINTMENT',N'Updated appointment "Customer Audit - UTL2 (01/12/2026)": changed [Date] to "01/12/2026 - 02/12/2026", [QMS Host] to "Anna S."',N'{"targetId":"a5b0998eb1846246d87ef6179bc9e0418","apptName":"Customer Audit - UTL2 (01/12/2026)","changedFields":["Date","QMS Host"],"changes":[{"name":"Date","oldVal":"01/12/2026","newVal":"01/12/2026 - 02/12/2026"},{"name":"QMS Host","oldVal":"","newVal":"Anna S."}],"dateRange":"01/12/2026","customer":"","site":"UTL2","standard":""}');
 INSERT INTO [dbo].[history_log] ([id],[created_at],[user_id],[user_name],[action_type],[entity_type],[description],[metadata]) VALUES (N'hist_3f4f3d6c-6920-4693-abc3-3b2e54fb4db6',N'2026-12-04T06:51:57.297Z',N'usr_1794276678228_277fy',N'12345678',N'DELETE',N'APPOINTMENT',N'Deleted appointment "Customer Audit - UTL2 (01/12/2026 - 02/12/2026)"',N'{"targetId":"a5b0998eb1846246d87ef6179bc9e0418","apptName":"Customer Audit - UTL2 (01/12/2026 - 02/12/2026)","dateRange":"01/12/2026 - 02/12/2026"}');
 INSERT INTO [dbo].[history_log] ([id],[created_at],[user_id],[user_name],[action_type],[entity_type],[description],[metadata]) VALUES (N'hist_5e28d009-8d16-43f1-8ae4-01f2ecc2a1d9',N'2026-12-04T06:52:00.762Z',N'usr_1794276678228_277fy',N'12345678',N'DELETE',N'APPOINTMENT',N'Deleted appointment "Internal Audit - UTL2 (02/12/2026)"',N'{"targetId":"a45abfaeb5eaf3ef411945c70fb39da4a","apptName":"Internal Audit - UTL2 (02/12/2026)","dateRange":"02/12/2026"}');
+INSERT INTO [dbo].[history_log] ([id],[created_at],[user_id],[user_name],[action_type],[entity_type],[description],[metadata]) VALUES (N'hist_be560f47-5797-449e-89b4-36e370066e41',N'2026-12-04T08:04:21.741Z',N'usr_1794276678228_277fy',N'12345678',N'CREATE',N'STANDARD',N'Added Customer Audit Standard tag "ESH"',N'{}');
+INSERT INTO [dbo].[history_log] ([id],[created_at],[user_id],[user_name],[action_type],[entity_type],[description],[metadata]) VALUES (N'hist_a6e3764d-68c4-4b00-beeb-1dcc0ff9f1de',N'2026-12-04T08:04:27.349Z',N'usr_1794276678228_277fy',N'12345678',N'CREATE',N'CUSTOMER',N'Added Customer tag "IFX"',N'{}');
+INSERT INTO [dbo].[history_log] ([id],[created_at],[user_id],[user_name],[action_type],[entity_type],[description],[metadata]) VALUES (N'hist_5ee8d8f1-a5dc-4734-b6d9-bf095e4d1ff9',N'2026-12-04T08:04:29.727Z',N'usr_1794276678228_277fy',N'12345678',N'CREATE',N'END_CUSTOMER',N'Added End Customer tag "-"',N'{}');
+INSERT INTO [dbo].[history_log] ([id],[created_at],[user_id],[user_name],[action_type],[entity_type],[description],[metadata]) VALUES (N'hist_1d54c1d2-e930-4156-87c0-5be04f43e877',N'2026-12-04T08:04:39.297Z',N'usr_1794276678228_277fy',N'12345678',N'CREATE',N'PURPOSE',N'Added Purpose tag "Annual Audit"',N'{}');
+INSERT INTO [dbo].[history_log] ([id],[created_at],[user_id],[user_name],[action_type],[entity_type],[description],[metadata]) VALUES (N'hist_bf6f8d0f-7e43-44c3-aa96-10b9f43da5d6',N'2026-12-04T08:04:49.785Z',N'usr_1794276678228_277fy',N'12345678',N'CREATE',N'APPOINTMENT',N'Created appointment "IFX - UTL1 (01/03/2027, Standard: ESH)"',N'{"customer":"IFX","site":"UTL1","standard":"ESH","dateRange":"01/03/2027"}');
+INSERT INTO [dbo].[history_log] ([id],[created_at],[user_id],[user_name],[action_type],[entity_type],[description],[metadata]) VALUES (N'hist_1419cb5e-c719-42e4-b324-370a1aed2048',N'2026-12-04T08:05:29.844Z',N'usr_1794276678228_277fy',N'12345678',N'CREATE',N'AUDIT_CATEGORY',N'Added Audit Category tag "-"',N'{}');
+INSERT INTO [dbo].[history_log] ([id],[created_at],[user_id],[user_name],[action_type],[entity_type],[description],[metadata]) VALUES (N'hist_849d6d09-12e6-4350-8869-2c6d09e47d52',N'2026-12-04T08:05:45.802Z',N'usr_1794276678228_277fy',N'12345678',N'CREATE',N'AUDIT_CATEGORY',N'Added Audit Category tag "Process"',N'{}');
+INSERT INTO [dbo].[history_log] ([id],[created_at],[user_id],[user_name],[action_type],[entity_type],[description],[metadata]) VALUES (N'hist_e6af0831-231d-4507-95c0-83b2b39302f9',N'2026-12-04T08:05:50.849Z',N'usr_1794276678228_277fy',N'12345678',N'CREATE',N'APPOINTMENT',N'Created appointment "Internal Audit · ESD · WB - UTL1 (01/03/2027)"',N'{"customer":"","site":"UTL1","standard":"ESD","dateRange":"01/03/2027"}');
+INSERT INTO [dbo].[history_log] ([id],[created_at],[user_id],[user_name],[action_type],[entity_type],[description],[metadata]) VALUES (N'hist_cb0ecca2-88c8-4755-a02d-fd3cb5c84da5',N'2026-12-04T08:10:12.987Z',N'usr_1794276678228_277fy',N'12345678',N'CREATE',N'APPOINTMENT',N'Created appointment "Customer Audit (01/03/2027, Standard: ESH)"',N'{"customer":"","site":"","standard":"ESH","dateRange":"01/03/2027"}');
+INSERT INTO [dbo].[history_log] ([id],[created_at],[user_id],[user_name],[action_type],[entity_type],[description],[metadata]) VALUES (N'hist_71588a71-decd-440b-9ed8-1b98157a0f99',N'2026-12-04T08:10:16.521Z',N'usr_1794276678228_277fy',N'12345678',N'CREATE',N'APPOINTMENT',N'Created appointment "Customer Audit (01/03/2027, Standard: ESH)"',N'{"customer":"","site":"","standard":"ESH","dateRange":"01/03/2027"}');
+INSERT INTO [dbo].[history_log] ([id],[created_at],[user_id],[user_name],[action_type],[entity_type],[description],[metadata]) VALUES (N'hist_02e42152-c088-4b39-968c-d0aeab721129',N'2026-12-04T08:12:03.391Z',N'usr_1794276678228_277fy',N'12345678',N'DELETE',N'APPOINTMENT',N'Deleted appointment "Customer Audit (01/03/2027, Standard: ESH)"',N'{"targetId":"a029e28dbe7c3bdcabfd5bdcaac6a4227","apptName":"Customer Audit (01/03/2027, Standard: ESH)","dateRange":"01/03/2027"}');
+INSERT INTO [dbo].[history_log] ([id],[created_at],[user_id],[user_name],[action_type],[entity_type],[description],[metadata]) VALUES (N'hist_256a357f-7ca8-4f6d-9c95-aa13ed41f1fa',N'2026-12-04T08:12:04.497Z',N'usr_1794276678228_277fy',N'12345678',N'DELETE',N'APPOINTMENT',N'Deleted appointment "Customer Audit (01/03/2027, Standard: ESH)"',N'{"targetId":"ad5091995cd5d4810eacccf475a21d0f1","apptName":"Customer Audit (01/03/2027, Standard: ESH)","dateRange":"01/03/2027"}');
 GO
 
 -- Indexes

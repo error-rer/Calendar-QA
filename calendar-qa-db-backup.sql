@@ -261,6 +261,8 @@ INSERT INTO "orders" ("id","code","customer","product","plant","purpose") VALUES
 INSERT INTO "orders" ("id","code","customer","product","plant","purpose") VALUES('o891','NEW-230','','Information system','QMS','');
 INSERT INTO "orders" ("id","code","customer","product","plant","purpose") VALUES('o896','NEW-231','','QC AFOI / QC Pack / QC Shipping','QMS','');
 INSERT INTO "orders" ("id","code","customer","product","plant","purpose") VALUES('o902','NEW-233','','Internal Audit','QMS','');
+INSERT INTO "orders" ("id","code","customer","product","plant","purpose") VALUES('od1acde69131f2eb20ac4308c4293256e','NEW-194','IFX','-','UTL1','Annual Audit');
+INSERT INTO "orders" ("id","code","customer","product","plant","purpose") VALUES('oaf1661bee2ee1bcc46fb1f40663f9c0f','NEW-195','','WB','ESD','');
 CREATE TABLE assignments (
   id TEXT PRIMARY KEY,
   eng TEXT NOT NULL,
@@ -278,6 +280,8 @@ CREATE TABLE assignments (
   FOREIGN KEY (eng) REFERENCES engineers(id),
   FOREIGN KEY (order_id) REFERENCES orders(id)
 );
+INSERT INTO "assignments" ("id","eng","order_id","day","week","customer","end_customer","area","major","minor","ofi","request","purpose","target_package","customer_names","audit_category","results","created_at","updated_at","department","site","auditor","standard","audit_type","confirmation_status") VALUES('ae585f4f764b845a2d9271bf05549376e','e830','od1acde69131f2eb20ac4308c4293256e',0,35,'IFX','-','',0,0,0,0,'Annual Audit','','','','{}','2026-12-04T08:04:52.971Z','','QA','UTL1','Anna S.','ESH','customer','tentative');
+INSERT INTO "assignments" ("id","eng","order_id","day","week","customer","end_customer","area","major","minor","ofi","request","purpose","target_package","customer_names","audit_category","results","created_at","updated_at","department","site","auditor","standard","audit_type","confirmation_status") VALUES('a68ef3c7f3b7431897e8ffb5818b6354f','e830','oaf1661bee2ee1bcc46fb1f40663f9c0f',0,35,'','','WB',0,0,0,0,'','','','Process','{}','2026-12-04T08:05:54.103Z','','QA','UTL1','Anna S.','ESD','internal','confirm');
 CREATE TABLE comments (
   id TEXT PRIMARY KEY,
   assignment_id TEXT NOT NULL,
@@ -950,13 +954,18 @@ INSERT INTO "activity" ("id","who","text","ago","color","action_type","entity_ty
 INSERT INTO "activity" ("id","who","text","ago","color","action_type","entity_type","date","note","timestamp") VALUES('act_a86bac3a-3922-4651-8f41-77aa94be9182','You','Updated appointment "Customer Audit - UTL2 (01/12/2026)": changed [Date] to "01/12/2026 - 02/12/2026", [QMS Host] to "Anna S."','just now','#2756d6','','','','','');
 INSERT INTO "activity" ("id","who","text","ago","color","action_type","entity_type","date","note","timestamp") VALUES('act_09d11ec8-2d7f-4dac-b328-223d5f8a2297','You','removed CA · Customer Audit - UTL2 appointment','just now','#d9534f','','','','','');
 INSERT INTO "activity" ("id","who","text","ago","color","action_type","entity_type","date","note","timestamp") VALUES('act_70fc2dd1-31e0-4ec5-affd-2c5909a4ea2b','You','removed IA - UTL2 appointment','just now','#d9534f','','','','','');
+INSERT INTO "activity" ("id","who","text","ago","color","action_type","entity_type","date","note","timestamp") VALUES('act_2b90fe2d-6234-419d-a98d-a53c97bcbdcf','You','created CA · IFX','just now','#2756d6','','','','','');
+INSERT INTO "activity" ("id","who","text","ago","color","action_type","entity_type","date","note","timestamp") VALUES('act_57b18c85-ab6b-45d3-8760-d45e73418a67','You','created IA · WB','just now','#2756d6','','','','','');
+INSERT INTO "activity" ("id","who","text","ago","color","action_type","entity_type","date","note","timestamp") VALUES('act_ec7893ff-6d1e-4782-b554-f10ac923db9b','You','created CA · Customer Audit','just now','#2756d6','','','','','');
+INSERT INTO "activity" ("id","who","text","ago","color","action_type","entity_type","date","note","timestamp") VALUES('act_370d5cf0-3bb7-47cb-8507-42d8594336d5','You','created CA · Customer Audit','just now','#2756d6','','','','','');
+INSERT INTO "activity" ("id","who","text","ago","color","action_type","entity_type","date","note","timestamp") VALUES('act_171670fd-3805-47bc-bd59-4169b91cd8cc','You','removed CA · Customer Audit appointment','just now','#d9534f','','','','','');
+INSERT INTO "activity" ("id","who","text","ago","color","action_type","entity_type","date","note","timestamp") VALUES('act_46f5693f-ea55-4866-8794-c380f4b18c83','You','removed CA · Customer Audit appointment','just now','#d9534f','','','','','');
 CREATE TABLE options (
   category TEXT NOT NULL,
   value TEXT NOT NULL,
   meta TEXT NOT NULL DEFAULT '',
   PRIMARY KEY (category, value)
 );
-INSERT INTO "options" ("category","value","meta") VALUES('internal_department','ESD','');
 INSERT INTO "options" ("category","value","meta") VALUES('purpose_options','asd','');
 INSERT INTO "options" ("category","value","meta") VALUES('purpose_options','site qualification','');
 INSERT INTO "options" ("category","value","meta") VALUES('purpose_options','product qualification','');
@@ -1054,8 +1063,15 @@ INSERT INTO "options" ("category","value","meta") VALUES('_order_site_code','["U
 INSERT INTO "options" ("category","value","meta") VALUES('_order_site_code','["UTL1","UTL2","UTL2A","UTL3","UTL2B","UTL3A","UTL3T"]','');
 INSERT INTO "options" ("category","value","meta") VALUES('_order_site_code','["UTL1","UTL2","UTL2A","UTL2B","UTL3","UTL3A","UTL3T"]','');
 INSERT INTO "options" ("category","value","meta") VALUES('site_code','UTL2A','');
-INSERT INTO "options" ("category","value","meta") VALUES('site_code','UTL1','');
 INSERT INTO "options" ("category","value","meta") VALUES('site_code','UTL2','');
+INSERT INTO "options" ("category","value","meta") VALUES('customer_name','IFX','');
+INSERT INTO "options" ("category","value","meta") VALUES('purpose','Annual Audit','');
+INSERT INTO "options" ("category","value","meta") VALUES('end_customer','-','');
+INSERT INTO "options" ("category","value","meta") VALUES('audit_category','-','');
+INSERT INTO "options" ("category","value","meta") VALUES('audit_category','Process','');
+INSERT INTO "options" ("category","value","meta") VALUES('internal_department','ESD','');
+INSERT INTO "options" ("category","value","meta") VALUES('site_code','UTL1','');
+INSERT INTO "options" ("category","value","meta") VALUES('customer_department','ESH','');
 CREATE TABLE users (
         id TEXT PRIMARY KEY,
         username TEXT UNIQUE NOT NULL,
@@ -1232,6 +1248,18 @@ INSERT INTO "history_log" ("id","created_at","user_id","user_name","action_type"
 INSERT INTO "history_log" ("id","created_at","user_id","user_name","action_type","entity_type","description","metadata") VALUES('hist_0218c29d-dd84-48ac-a79c-f365e1d59669','2026-12-04T06:51:53.145Z','usr_1794276678228_277fy','12345678','UPDATE','APPOINTMENT','Updated appointment "Customer Audit - UTL2 (01/12/2026)": changed [Date] to "01/12/2026 - 02/12/2026", [QMS Host] to "Anna S."','{"targetId":"a5b0998eb1846246d87ef6179bc9e0418","apptName":"Customer Audit - UTL2 (01/12/2026)","changedFields":["Date","QMS Host"],"changes":[{"name":"Date","oldVal":"01/12/2026","newVal":"01/12/2026 - 02/12/2026"},{"name":"QMS Host","oldVal":"","newVal":"Anna S."}],"dateRange":"01/12/2026","customer":"","site":"UTL2","standard":""}');
 INSERT INTO "history_log" ("id","created_at","user_id","user_name","action_type","entity_type","description","metadata") VALUES('hist_3f4f3d6c-6920-4693-abc3-3b2e54fb4db6','2026-12-04T06:51:57.297Z','usr_1794276678228_277fy','12345678','DELETE','APPOINTMENT','Deleted appointment "Customer Audit - UTL2 (01/12/2026 - 02/12/2026)"','{"targetId":"a5b0998eb1846246d87ef6179bc9e0418","apptName":"Customer Audit - UTL2 (01/12/2026 - 02/12/2026)","dateRange":"01/12/2026 - 02/12/2026"}');
 INSERT INTO "history_log" ("id","created_at","user_id","user_name","action_type","entity_type","description","metadata") VALUES('hist_5e28d009-8d16-43f1-8ae4-01f2ecc2a1d9','2026-12-04T06:52:00.762Z','usr_1794276678228_277fy','12345678','DELETE','APPOINTMENT','Deleted appointment "Internal Audit - UTL2 (02/12/2026)"','{"targetId":"a45abfaeb5eaf3ef411945c70fb39da4a","apptName":"Internal Audit - UTL2 (02/12/2026)","dateRange":"02/12/2026"}');
+INSERT INTO "history_log" ("id","created_at","user_id","user_name","action_type","entity_type","description","metadata") VALUES('hist_be560f47-5797-449e-89b4-36e370066e41','2026-12-04T08:04:21.741Z','usr_1794276678228_277fy','12345678','CREATE','STANDARD','Added Customer Audit Standard tag "ESH"','{}');
+INSERT INTO "history_log" ("id","created_at","user_id","user_name","action_type","entity_type","description","metadata") VALUES('hist_a6e3764d-68c4-4b00-beeb-1dcc0ff9f1de','2026-12-04T08:04:27.349Z','usr_1794276678228_277fy','12345678','CREATE','CUSTOMER','Added Customer tag "IFX"','{}');
+INSERT INTO "history_log" ("id","created_at","user_id","user_name","action_type","entity_type","description","metadata") VALUES('hist_5ee8d8f1-a5dc-4734-b6d9-bf095e4d1ff9','2026-12-04T08:04:29.727Z','usr_1794276678228_277fy','12345678','CREATE','END_CUSTOMER','Added End Customer tag "-"','{}');
+INSERT INTO "history_log" ("id","created_at","user_id","user_name","action_type","entity_type","description","metadata") VALUES('hist_1d54c1d2-e930-4156-87c0-5be04f43e877','2026-12-04T08:04:39.297Z','usr_1794276678228_277fy','12345678','CREATE','PURPOSE','Added Purpose tag "Annual Audit"','{}');
+INSERT INTO "history_log" ("id","created_at","user_id","user_name","action_type","entity_type","description","metadata") VALUES('hist_bf6f8d0f-7e43-44c3-aa96-10b9f43da5d6','2026-12-04T08:04:49.785Z','usr_1794276678228_277fy','12345678','CREATE','APPOINTMENT','Created appointment "IFX - UTL1 (01/03/2027, Standard: ESH)"','{"customer":"IFX","site":"UTL1","standard":"ESH","dateRange":"01/03/2027"}');
+INSERT INTO "history_log" ("id","created_at","user_id","user_name","action_type","entity_type","description","metadata") VALUES('hist_1419cb5e-c719-42e4-b324-370a1aed2048','2026-12-04T08:05:29.844Z','usr_1794276678228_277fy','12345678','CREATE','AUDIT_CATEGORY','Added Audit Category tag "-"','{}');
+INSERT INTO "history_log" ("id","created_at","user_id","user_name","action_type","entity_type","description","metadata") VALUES('hist_849d6d09-12e6-4350-8869-2c6d09e47d52','2026-12-04T08:05:45.802Z','usr_1794276678228_277fy','12345678','CREATE','AUDIT_CATEGORY','Added Audit Category tag "Process"','{}');
+INSERT INTO "history_log" ("id","created_at","user_id","user_name","action_type","entity_type","description","metadata") VALUES('hist_e6af0831-231d-4507-95c0-83b2b39302f9','2026-12-04T08:05:50.849Z','usr_1794276678228_277fy','12345678','CREATE','APPOINTMENT','Created appointment "Internal Audit · ESD · WB - UTL1 (01/03/2027)"','{"customer":"","site":"UTL1","standard":"ESD","dateRange":"01/03/2027"}');
+INSERT INTO "history_log" ("id","created_at","user_id","user_name","action_type","entity_type","description","metadata") VALUES('hist_cb0ecca2-88c8-4755-a02d-fd3cb5c84da5','2026-12-04T08:10:12.987Z','usr_1794276678228_277fy','12345678','CREATE','APPOINTMENT','Created appointment "Customer Audit (01/03/2027, Standard: ESH)"','{"customer":"","site":"","standard":"ESH","dateRange":"01/03/2027"}');
+INSERT INTO "history_log" ("id","created_at","user_id","user_name","action_type","entity_type","description","metadata") VALUES('hist_71588a71-decd-440b-9ed8-1b98157a0f99','2026-12-04T08:10:16.521Z','usr_1794276678228_277fy','12345678','CREATE','APPOINTMENT','Created appointment "Customer Audit (01/03/2027, Standard: ESH)"','{"customer":"","site":"","standard":"ESH","dateRange":"01/03/2027"}');
+INSERT INTO "history_log" ("id","created_at","user_id","user_name","action_type","entity_type","description","metadata") VALUES('hist_02e42152-c088-4b39-968c-d0aeab721129','2026-12-04T08:12:03.391Z','usr_1794276678228_277fy','12345678','DELETE','APPOINTMENT','Deleted appointment "Customer Audit (01/03/2027, Standard: ESH)"','{"targetId":"a029e28dbe7c3bdcabfd5bdcaac6a4227","apptName":"Customer Audit (01/03/2027, Standard: ESH)","dateRange":"01/03/2027"}');
+INSERT INTO "history_log" ("id","created_at","user_id","user_name","action_type","entity_type","description","metadata") VALUES('hist_256a357f-7ca8-4f6d-9c95-aa13ed41f1fa','2026-12-04T08:12:04.497Z','usr_1794276678228_277fy','12345678','DELETE','APPOINTMENT','Deleted appointment "Customer Audit (01/03/2027, Standard: ESH)"','{"targetId":"ad5091995cd5d4810eacccf475a21d0f1","apptName":"Customer Audit (01/03/2027, Standard: ESH)","dateRange":"01/03/2027"}');
 DELETE FROM sqlite_sequence;
 INSERT INTO "sqlite_sequence" ("name","seq") VALUES('d1_migrations',21);
 CREATE INDEX idx_sessions_user_id ON sessions(user_id);

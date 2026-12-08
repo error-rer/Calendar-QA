@@ -277,7 +277,7 @@ Day cells show whether a date accepts audits. Always read the label on the cell.
 
 ### 4.2 Record results
 
-1. In the day's list, select **Audit Results** (clipboard) on the card.
+1. In the day's list, select **Audit Results** (clipboard) on a **Customer Audit (CA)** card (Internal Audit cards do not have Audit Results).
 
    ![The Audit Results button on a card marked.](../images/steps/en/results-1-open.webp)
 

@@ -277,7 +277,7 @@
 
 ### 4.2 บันทึกผลตรวจ
 
-1. ในรายการของวัน เลือก **Audit Results** (ไอคอนคลิปบอร์ด) บนการ์ด
+1. ในรายการของวัน เลือก **Audit Results** (ไอคอนคลิปบอร์ด) บนการ์ดของ **Customer Audit (CA)** (การ์ด Internal Audit จะไม่มีปุ่ม Audit Results)
 
    ![ทำเครื่องหมายที่ปุ่ม Audit Results บนการ์ด](../images/steps/th/results-1-open.webp)
 
